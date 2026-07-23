@@ -13,7 +13,7 @@ import { BsTrash3 } from "react-icons/bs";
 import { useCart } from "../features/cart/useCart";
 
 function Cart() {
-  const { cart, updateQuantity, removeItem } = useCart();
+  const { cart, updateQuantity, removeCartItem } = useCart();
 
   if (!cart.length) return <EmptyCart />;
 
@@ -100,7 +100,7 @@ function Cart() {
                         }
                       >
                         {cItem.quantity === 1 ? (
-                          <span onClick={() => removeItem(cItem.id)}>
+                          <span onClick={() => removeCartItem(cItem.id)}>
                             <BsTrash3 className="w-3.5 h-3.5" />
                           </span>
                         ) : (
@@ -169,7 +169,7 @@ function Cart() {
                       <span className="text-xs">{cItem.quantity} </span>
                       <button className="">
                         {cItem.quantity === 1 ? (
-                          <span onClick={() => removeItem(cItem.id)}>
+                          <span onClick={() => removeCartItem(cItem.id)}>
                             <BsTrash3 className="w-3 h-3" />
                           </span>
                         ) : (
@@ -215,10 +215,10 @@ function Cart() {
               </p>
             </div>
             <button className="w-full bg-primary rounded flex items-center justify-center gap-x-1.5 text-mainWhite text-xs font-normal xl:text-base xl:font-medium py-2.5">
-              <span>
+              {/* <span>
                 <FaRegUser className="w-4 h-4 md:w-5 md:h-5 xl:w-6 xl:h-6 " />
-              </span>
-              <span>ورود/ثبت‌نام</span>
+              </span> */}
+              <span>پرداخت</span>
             </button>
           </div>
         </section>

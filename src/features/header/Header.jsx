@@ -1,13 +1,17 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import HamburgerMenu from "./HamburgerMenu";
+import { useCart } from "../cart/useCart";
 
 function Header() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
     <div className="w-full">
-      <div className=" flex items-center justify-center fixed top-0  left-1/2 -translate-x-1/2 z-10  bg-mainWhite py-4 md:py-8 px-5 w-full h-16 md:h-[6rem] xl:h-[7.2rem]   overflow-hidden overflow-x-auto shadow-lg ">
+      <div
+        id="navbar"
+        className=" flex items-center justify-center  bg-mainWhite  py-4 md:py-8 px-5 w-full h-16  md:h-[4.5rem]  overflow-hidden overflow-x-auto shadow-lg "
+      >
         <nav className=" flex items-center justify-between w-full max-w-[76.5rem] ">
           {/* hamburger menu icon */}
           <>
@@ -22,7 +26,7 @@ function Header() {
           </>
 
           {/* Logo */}
-          <div className="w-[6.5rem] h-auto md:w-[9.5rem] ">
+          <div className="w-[6.5rem]  h-auto  md:w-36">
             <img
               src="/src/assets/logo/Logo.svg"
               alt="logo"
@@ -35,7 +39,7 @@ function Header() {
         </nav>
       </div>
       <HamburgerMenu isOpen={isOpen} setIsOpen={setIsOpen} />
-      <div className="max-w-[90rem] w-full h-16 md:h-[6rem] xl:h-[7.2rem] "></div>
+      {/* <div className="max-w-[90rem] w-full h-16  md:h-[4.5rem] "></div> */}
     </div>
   );
 }
@@ -43,15 +47,15 @@ function Header() {
 export default Header;
 
 function DesktopHeaderLink() {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   return (
-    <div className="hidden md:block">
-      <ul className="flex items-center gap-x-6  xl:text-lg ">
-        <li onClick={()=> navigate("/")}>صفحه اصلی</li>
-        <li onClick={()=> navigate("/menu")} >منو</li>
+    <div className="hidden  md:block">
+      <ul className="flex items-center gap-x-6   ">
+        <li onClick={() => navigate("/")}>صفحه اصلی</li>
+        <li onClick={() => navigate("/menu")}>منو</li>
         <li>اعطای نمایندگی</li>
-        <li onClick={()=> navigate("/about-us")}>درباره ما</li>
-        <li onClick={()=> navigate("/contact-us")}>تماس با ما</li>
+        <li onClick={() => navigate("/about-us")}>درباره ما</li>
+        <li onClick={() => navigate("/contact-us")}>تماس با ما</li>
       </ul>
     </div>
   );
@@ -72,23 +76,40 @@ function HeaderIcons() {
 
   return (
     <div className="flex items-center gap-x-1 md:gap-x-2">
-      <button className="hidden md:block md:w-8 md:h-8 xl:w-10 xl:h-10">
+      <button onClick={()=> navigate("/search")} className=" w-6 h-6 md:w-8 md:h-8">
         <img src="/Images/Search.svg" alt="search" />
       </button>
 
       <button
-        className="w-6 h-6 md:w-8 md:h-8 xl:w-10 xl:h-10"
+        className="w-6 h-6 md:w-8 md:h-8 "
         onClick={() => navigate("/cart")}
       >
         {cartStyle ? (
-          <img src="/Images/greenShop.svg" alt="shop" />
+          <ShopIcon srcImg="/Images/greenShop.svg"  />
         ) : (
-          <img src="/Images/Shop.svg" alt="shop" />
+          <ShopIcon srcImg="/Images/Shop.svg"  />
         )}
       </button>
-      <button className=" w-6 h-6 md:w-8 md:h-8 xl:w-10 xl:h-10">
+      <button className=" w-6 h-6 md:w-8 md:h-8 ">
         <img src="/Images/User.svg" alt="user" />
       </button>
+    </div>
+  );
+}
+
+function ShopIcon({ srcImg }) {
+ const {cart} =  useCart()
+  const numberOfCartItem = cart?.reduce((acc , curr) =>(
+  acc + Number(curr.quantity)
+) ,0)
+  return (
+    <div className="relative">
+      <img src={srcImg} alt="shop" />
+      <span
+        className={`w-6 h-6 bg-primary text-tint-100  border-2 border-tint-100    rounded-2xl flex items-center justify-center absolute -top-2 -right-2`}
+      >
+        {numberOfCartItem}
+      </span>
     </div>
   );
 }

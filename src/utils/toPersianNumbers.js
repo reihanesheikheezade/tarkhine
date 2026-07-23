@@ -7,9 +7,11 @@ export function toPersianNumbersWithComma(n) {
 }
 
 function numberWithCommas(x) {
+   if (x == null) return "";
   return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
 
 export function toPersianNumbers(n) {
+   if (n == null) return "";
   return n.toString().replace(/\d/g, (x) => farsiDigits[parseInt(x)]);
 }

@@ -5,9 +5,8 @@ import AccordionBranch from "../../ui/AccordionBranch";
 
 export default function HamburgerMenu({ isOpen, setIsOpen }) {
   const [isShow, setIsShow] = useState(false);
-  const ref = useRef();
   const navigate = useNavigate();
-  useOutsideClick(ref, () => {
+const ref = useOutsideClick( () => {
     setIsOpen(false);
     setIsShow(false);
   });

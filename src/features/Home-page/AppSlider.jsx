@@ -26,7 +26,7 @@ function AppSlider() {
       {sliders.map((slider) => (
         <div
           key={slider.id}
-          className={`w-full h-44  xl:h-[21rem] bg-no-repeat bg-cover bg-center xl:bg-right-top relative   ${slider.class} ${slider.id === sliderId ? "" : "hidden"}`}>
+          className={`w-full h-44   xl:h-72 bg-no-repeat bg-cover bg-center xl:bg-right-top  relative   ${slider.class} ${slider.id === sliderId ? "" : "hidden"}`}>
           <button onClick={() => handleLeft(slider.id)}>
             <img
               src="/Images/arrow-left-white.svg"
@@ -41,10 +41,10 @@ function AppSlider() {
               className="hidden xl:block text-mainWhite w-4 h-4 absolute top-1/2 rotate-180 right-6 -translate-y-1/2 "
             />
           </button>
-          <p className="text-[#E5F2E9] absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 text-nowrap text-base xl:text-[2.5rem] font-bold">{slider.title}</p>
-          <div className="w-[5.125rem] h-5 xl:w-[9.625rem] xl:h-8    absolute bottom-0 left-1/2 -translate-x-1/2">
+          <p className="text-[#E5F2E9] absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 text-nowrap text-base  xl:text-3xl font-bold">{slider.title}</p>
+          <div className=" w-20 h-5  xl:w-40 xl:h-8     absolute bottom-0 left-1/2 -translate-x-1/2">
             <div className="w-full h-5 xl:h-8 bg-center bg-no-repeat bg-mobileElipseGroup xl:bg-desktopElipseGroup">
-              <Elipse sliderId={sliderId} setSliderId={setSliderId} />
+              <Circle sliderId={sliderId} setSliderId={setSliderId} />
             </div>
           </div>
         </div>
@@ -55,7 +55,7 @@ function AppSlider() {
 
 export default AppSlider;
 
-function Elipse({ sliderId, setSliderId }) {
+function Circle({ sliderId, setSliderId }) {
   return (
     <div
       dir="ltr"
@@ -65,9 +65,9 @@ function Elipse({ sliderId, setSliderId }) {
         <span
           key={item.id}
           onClick={() => setSliderId(item.id)}
-          className={`w-1 h-1 xl:w-2 xl:h-2 rounded-full bg-neutralColor-500  ${
+          className={`w-1 h-1 xl:w-1.5 xl:h-1.5 rounded-full bg-neutralColor-500  ${
             item.id === Number(sliderId)
-              ? "bg-primary !w-2 !h-2 xl:!w-3 xl:!h-3"
+              ? "bg-primary !w-2 !h-2 xl:!w-2.5 xl:!h-2.5"
               : ""
           }`}
         ></span>

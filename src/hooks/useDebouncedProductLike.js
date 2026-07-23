@@ -2,9 +2,9 @@ import { useRef } from "react";
 import useSWRMutation from "swr/mutation";
 import { useFoods } from "../features/foods/useFoods";
 
-export const useDebouncedProductLike = (categoryFood) => {
+export const useDebouncedProductLike = () => {
   
-  const { toggleLikeApi, mutate: getFoods } = useFoods(categoryFood);
+  const { toggleLikeApi, mutate: getFoods } = useFoods();
    const { trigger } = useSWRMutation("/foods", toggleLikeApi);
   const timerRef = useRef(null);
   const lastActionRef = useRef(null);
@@ -30,7 +30,6 @@ export const useDebouncedProductLike = (categoryFood) => {
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = setTimeout(async () => {
       await trigger(lastActionRef.current);
-      getFoods();
     }, 1000);
   };
 

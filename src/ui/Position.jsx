@@ -1,13 +1,14 @@
+import { useNavigate } from "react-router-dom";
 import { useCart } from "../features/cart/useCart";
-import useMoveBack from "../hooks/useMoveBack";
 
 function Position() {
-const {cart,removeCart} = useCart()
+  const { cart, removeCart } = useCart();
+  const navigate = useNavigate();
   return (
     <div className="w-full flex flex-col items-center ">
       {/* mobile */}
       <div className="md:hidden w-full flex items-center justify-between my-6 ">
-        <button onClick={() => useMoveBack()}>
+        <button onClick={() => navigate(-1)}>
           <img
             src="/Images/arrow-left.svg"
             alt=""
@@ -17,10 +18,9 @@ const {cart,removeCart} = useCart()
         <span className="text-base font-bold text-neutralColor-800 ">
           سبد خرید
         </span>
-        <button onClick={()=>removeCart()}>
-            <img  src="/Images/trash.svg" alt="trash-icon" className="w-5 h-5" />
+        <button onClick={() => navigate(-1)}>
+          <img src="/Images/trash.svg" alt="trash-icon" className="w-5 h-5" />
         </button>
-        
       </div>
       {/* desktop */}
       <div className=" hidden md:flex items-center gap-x-2 my-10  ">

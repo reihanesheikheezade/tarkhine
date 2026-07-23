@@ -65,10 +65,18 @@ export default {
         slider6: "url('/Images/sliders/mobile-slider6.svg')",
         mobileElipseGroup: "url('/Images/Rectangle-mobile.svg')",
         desktopElipseGroup: "url('/Images/Rectangle-desktop.svg')",
-        spider:"url('/Images/spider.svg')",
-        mobileMenu : "url('/Images/mobile-menu/top Frame.jpg')"
+        spider: "url('/Images/spider.svg')",
+        mobileMenu: "url('/Images/mobile-menu/top Frame.jpg')",
       },
-
+      keyframes: {
+        zoom: {
+          "0%,100%": { transform: "scale(1)" },
+          "50%": { transform: "scale(1.1)" },
+        },
+      },
+      animation: {
+        zoom: "zoom 10s ease-in-out infinite",
+      },
       fontFamily: {
         sans: ["Estedad", ...fontFamily.sans],
       },

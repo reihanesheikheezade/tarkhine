@@ -4,4 +4,15 @@ const app = axios.create({
   baseURL: "http://localhost:5000",
 });
 
-export default app;
+
+const http ={
+  get:app.get,
+  post:app.post,
+  patch:app.patch,
+  delete:app.delete
+}
+
+export default http;
+
+
+

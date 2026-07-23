@@ -1,31 +1,31 @@
 import { IoHeartOutline, IoHeartSharp } from "react-icons/io5";
 import { useDebouncedProductLike } from "../../hooks/useDebouncedProductLike";
-import {toPersianNumbers,toPersianNumbersWithComma,} from "../../utils/toPersianNumbers";
+import {
+  toPersianNumbers,
+  toPersianNumbersWithComma,
+} from "../../utils/toPersianNumbers";
 import truncateText from "../../utils/truncateText";
 import { useCart } from "../cart/useCart";
 import { BsTrash3 } from "react-icons/bs";
 import { FaMinus, FaPlus } from "react-icons/fa6";
+import app from "../../services/axios";
+import AddToCartBtn from "../../ui/AddToCartBtn";
 
-
-
-function DescreptionFood({ food, categoryFood }) {
-  
+function DescreptionFood({ food }) {
   return (
-    <div className=" w-full flex flex-col justify-between py-3.5 lg:py-4 px-2.5 text-neutralColor-800">
-      <FirstRowDesc food={food}/>
+    <div className=" flex-1 flex flex-col justify-between py-3.5  px-2.5 lg:py-4 text-neutralColor-800 ">
+      <FirstRowDesc food={food} />
       <SecondRowDesc food={food} />
-      <FoodActions food={food} categoryFood={categoryFood} />
+      <FoodActions food={food} />
     </div>
   );
 }
 
 export default DescreptionFood;
 
-
-
-function FirstRowDesc({food}) {
+function FirstRowDesc({ food }) {
   return (
-    <div className="flex items-center text-[10px] font-bold   ">
+    <div className="flex items-center text-[10px] font-bold  ">
       <span className="flex-1 text-xs  lg:text-base font-semibold">
         {food.name}
       </span>
@@ -42,7 +42,7 @@ function FirstRowDesc({food}) {
     </div>
   );
 }
-function SecondRowDesc({food}) {
+function SecondRowDesc({ food }) {
   return (
     <div className="flex items-start justify-between text-[0.625rem] font-bold">
       <div className="text-xs lg:text-sm font-normal xl:w-56 ">
@@ -59,18 +59,18 @@ function SecondRowDesc({food}) {
   );
 }
 
-function FoodActions({ food, categoryFood }) {
-  const { cart, addToCart, updateQuantity, removeItem } = useCart();
-  const { toggleLike } = useDebouncedProductLike(categoryFood);
+export function FoodActions({ food }) {
+  const { cart, addToCart, updateQuantity, removeCartItem } = useCart();
+  const { toggleLike } = useDebouncedProductLike();
 
   const cartItem = cart?.find((cItem) => cItem.id === food.id);
 
   return (
-    <div className="flex items-center">
-      <div className="flex items-center flex-1 gap-x-2">
+    <div className=" flex items-center ">
+      <div className="flex items-center flex-1 gap-x-2 ">
         <button
-          className=""
-          onClick={() => {
+          id="favoritesBtn"
+          onClick={(e) => {
             toggleLike(food);
           }}
         >
@@ -95,51 +95,7 @@ function FoodActions({ food, categoryFood }) {
             <Star />
           </div> */}
       </div>
-
-      {cartItem ? (
-        <div className="flex items-center gap-x-4 text-primary font-medium bg-tint-100 px-2 py-1.5 rounded-md">
-          <button
-            className=""
-            onClick={() =>
-              updateQuantity({
-                id: cartItem.id,
-                quantity: cartItem.quantity + 1,
-              })
-            }
-          >
-            <FaPlus className="w-2 h-2 md:w-2.5 md:h-2.5 " />
-          </button>
-          <span className="text-xs md:text-sm">{cartItem.quantity}</span>
-          <button
-            className=""
-            onClick={() => {
-              if (cartItem.quantity === 1) {
-                removeItem(cartItem.id);
-              } else {
-                updateQuantity({
-                  id: cartItem.id,
-                  quantity: cartItem.quantity - 1,
-                });
-              }
-            }}
-          >
-            {cartItem.quantity === 1 ? (
-              <span>
-                <BsTrash3 className="w-2.5 h-2.5 md:w-3 md:h-3 " />
-              </span>
-            ) : (
-              <FaMinus className="w-2 h-2  lg:w-2.5 lg:h-2.5 " />
-            )}
-          </button>
-        </div>
-      ) : (
-        <button
-          onClick={() => addToCart(food)}
-          className="p-2 xl:px-4 xl:py-2 rounded bg-primary text-mainWhite text-[10px] font-bold lg:text-sm lg:font-medium "
-        >
-          افزودن به سبد خرید
-        </button>
-      )}
+      <AddToCartBtn food={food} />
     </div>
   );
 }

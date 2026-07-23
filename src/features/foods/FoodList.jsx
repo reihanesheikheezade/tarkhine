@@ -4,25 +4,32 @@ import FoodItem from "./FoodItem";
 
 function FoodList({ foodType }) {
   // const query = "category=iraniFoods";
-  const { isLoading, data: foods } = useFoods(foodType.categoryFood);
+  const { isLoading, foods } = useFoods();
+  const sameCategoryFoods = foods.filter(
+    (food) => food.category === foodType.categoryFood,
+  );
+
+
+
+
 
   if (isLoading) return <Loader />;
-
   return (
-    <div>
-      {foodType.title !== "غذاهای ایرانی" && (
+    <div className={` $`}>
+      <div className={`flex items-center justify-between pt-12 mb-3.5 ${foodType.title === "غذاهای ایرانی" && "pt-12" }`}>
         <h4
-          id="food"
-          className="text-base xl:text-2xl font-bold text-neutralColor-800 scroll-mt-16 md:scroll-mt-[6rem] xl:scroll-mt-[7.2rem] my-3 xl:my-5"
+          id={foodType.categoryFood}
+          className="text-base xl:text-xl font-bold text-neutralColor-800 
+            "
         >
           {foodType.title}
         </h4>
-      )}
-      <div className=" grid grid-cols-1 md:grid-cols-2 gap-y-3 md:gap-6 ">
-        {foods.map((food) => {
-          return (
-         <FoodItem food={food} foodType={foodType}/>
-          );
+   
+      </div>
+
+      <div className={` grid grid-cols-1 md:grid-cols-2 gap-y-3 md:gap-6  ${foodType.categoryFood === "drinks" && "mb-64 sm:mb-80  lg:mb-72"} `}>
+        {sameCategoryFoods.map((food) => {
+          return <FoodItem key={food.id} food={food} foodType={foodType} />;
         })}
       </div>
     </div>
