@@ -14,7 +14,7 @@ function Header() {
       >
         <nav className=" flex items-center justify-between w-full max-w-[76.5rem] ">
           {/* hamburger menu icon */}
-          <>
+          
             <button className="md:hidden " onClick={() => setIsOpen(true)}>
               <img
                 src="/src/assets/menu.svg"
@@ -22,11 +22,10 @@ function Header() {
                 className="w-6 h-6 md:w-8 md:h-8"
               />
             </button>
-            {/* <HambergerMenu open={open} setOpen={setOpen} /> */}
-          </>
+          
 
           {/* Logo */}
-          <div className="w-[6.5rem]  h-auto  md:w-36">
+          <div className="w-[6.5rem]  md:w-[7.5rem] lg:w-36 h-auto">
             <img
               src="/src/assets/logo/Logo.svg"
               alt="logo"
@@ -50,10 +49,10 @@ function DesktopHeaderLink() {
   const navigate = useNavigate();
   return (
     <div className="hidden  md:block">
-      <ul className="flex items-center gap-x-6   ">
+      <ul className="flex items-center gap-x-6 text-sm lg:text-base lg:gap-x-9 ">
         <li onClick={() => navigate("/")}>صفحه اصلی</li>
         <li onClick={() => navigate("/menu")}>منو</li>
-        <li>اعطای نمایندگی</li>
+        <li  onClick={() => navigate("/franchise")}>اعطای نمایندگی</li>
         <li onClick={() => navigate("/about-us")}>درباره ما</li>
         <li onClick={() => navigate("/contact-us")}>تماس با ما</li>
       </ul>

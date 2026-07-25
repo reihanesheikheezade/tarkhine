@@ -1,16 +1,17 @@
 import { AiOutlineUser } from "react-icons/ai";
-
-
+import { motion } from "framer-motion";
+import AnimatedSection from "../../ui/AnimatedSection";
 
 function RestaurantInfo() {
   return (
-    <div className=" w-full flex flex-col   md:flex-row  md:justify-between   gap-y-14 bg-mobileInfo  md:bg-desktopInfo bg-cover   text-mainWhite  py-9 px-14 lg:px-24 md:py-12 ">
-      <div className="flex-1 ">
+    <div  className=" w-full flex flex-col   md:flex-row  md:justify-between   gap-y-14 bg-mobileInfo  md:bg-desktopInfo bg-cover overflow-hidden   text-mainWhite  py-9 px-14  xl:px-24 md:py-12 ">
+      <AnimatedSection mobileDirection="right" className="flex-1">
         <Description />
-      </div>
-      <div className="flex-1 flex items-center justify-center md:justify-end  ">
+      </AnimatedSection>
+
+      <AnimatedSection desktopDirection="left"  className="flex-1 flex items-center justify-center md:justify-end  ">
         <Properties />
-      </div>
+      </AnimatedSection>
     </div>
   );
 }

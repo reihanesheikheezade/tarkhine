@@ -7,11 +7,11 @@ function AboutUs() {
         </p>
       </div>
       <section className=" p-5  ">
-        <div className=" w-full max-w-[76.5rem]  mx-auto border border-green-400 mb-4 md:mb-12 bg-red-50 overflow-hidden">
-          <h1 className="text-neutralColor-800 text-base md:text-2xl font-bold mt-4">
+        <div className=" w-full max-w-[76.5rem]  mx-auto  mb-4 md:mb-12 overflow-hidden">
+          <h1 className="text-neutralColor-800 text-base md:text-2xl font-bold my-4">
             درباره ما
           </h1>
-          <p className=" text-[10px] font-medium md:text-xl md:font-normal md:flex md:flex-row-reverse md:items-start md:gap-x-5 text-justify  ">
+          <p className=" text-xs font-medium md:text-sm lg:text-base md:font-normal md:flex md:flex-row-reverse md:items-start md:gap-x-5 text-justify  ">
             <img
               src="/Images/about-us-mobile.jpg"
               alt=""

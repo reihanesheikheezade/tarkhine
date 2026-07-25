@@ -1,3 +1,5 @@
+import AnimatedSection from "../../ui/AnimatedSection";
+
 const branches = [
   {
     title: "شعبه اکباتان",
@@ -24,34 +26,46 @@ const branches = [
 
 function RestaurantBranches() {
   return (
-    <div className="px-5">
-      <h1 className="text-base font-bold xl:text-2xl text-neutralColor-800 mt-6 xl:mt-12 text-center mb-3 xl:mb-6  ">
+    <div className=" w-full">
+      <h1 className="text-base md:text-lg font-bold xl:text-2xl text-neutralColor-800 mt-6 xl:mt-12 text-center mb-7 xl:mb-10  ">
         ترخینه گردی
       </h1>
-      <div className="space-y-3 xl:space-y-0 xl:flex xl:items-stretch xl:gap-x-6 ">
+      <AnimatedSection mobileDirection="bottom" desktopDirection="bottom">
+        <Branches />
+      </AnimatedSection>
+    </div>
+  );
+}
+
+export default RestaurantBranches;
+
+
+function Branches(){
+  return(
+    <div className="    grid grid-rows-1 grid-cols-1 md:grid-rows-2 md:grid-cols-2 lg:grid-rows-1  lg:grid-cols-4 gap-2  xl:gap-3 ">
         {branches.map((branch) => (
-          <div key={branch.title} className="flex items-center xl:flex-col xl:w-72   border border-primary rounded xl:rounded-lg overflow-hidden ">
-            <div className=" w-2/5 xl:w-[18rem] xl:h-[14.5rem] bg-red-50">
+          <div
+            key={branch.title}
+            className="w-full h-[8rem] lg:h-full flex items-center lg:flex-col hover:shadow-lg transform hover:scale-105 hover:-translate-y-1 transition-all  ease-out duration-200  border border-primary rounded-md lg:rounded-lg overflow-hidden "
+          >
+            <div className=" w-2/5 lg:w-full h-full">
               <img
                 src={branch.imgSrc}
                 alt=""
-                className=" w-full h-auto xl:w-full xl:h-full xl:object-cover "
+                className=" w-full h-full object-cover "
               />
             </div>
 
-            <div className="flex flex-col items-center w-1/2 xl:w-full mx-auto xl:px-6 xl:gap-y-2 xl:mb-4  ">
-              <span className="text-sm xl:text-xl font-medium xl:font-semibold text-neutralColor-800 mb-1 xl:mt-2 xl:mb-1">
+            <div className="w-1/2 lg:w-full mx-auto  h-full flex flex-col items-center justify-center gap-y-1.5   lg:pt-5 lg:pb-7      lg:px-6    text-neutralColor-800  ">
+              <span className="text-sm lg:text-md xl:text-lg  font-semibold  ">
                 {branch.title}
               </span>
-              <p className="text-xs font-bold xl:text-sm text-neutralColor-700 text-center ">
+              <p className="text-xs font-medium lg:text-xs xl:text-sm text-center ">
                 {branch.address}
               </p>
             </div>
           </div>
         ))}
       </div>
-    </div>
-  );
+  )
 }
-
-export default RestaurantBranches;

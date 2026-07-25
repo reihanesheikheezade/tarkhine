@@ -2,7 +2,7 @@ import SendMessage from "./SendMessage";
 
 function Footer() {
   return (
-    <div className=" max-w-screen-2xl mx-auto bg-mobileFooter xl:bg-desktopFooter  bg-no-repeat bg-cover bg-right  w-full h-[9.5rem] xl:h-80 flex gap-x-20 xl:gap-x-48 text-mainWhite xl:text-neutralColor-300 overflow-hidden mt-6 xl:mt-12 pt-5 xl:pt-8 pr-5 xl:px-[6.81rem] ">
+    <div className=" max-w-screen-2xl mx-auto bg-mobileFooter xl:bg-desktopFooter  bg-no-repeat bg-cover bg-right  w-full h-[9.5rem] xl:h-80 flex gap-x-20 xl:gap-x-48 text-mainWhite xl:text-neutralColor-300 overflow-hidden mt-6 xl:mt-12 pt-5 xl:pt-8 pr-5 xl:px-[6.81rem] xl:px-24 ">
       <div className=" flex flex-col items-start gap-y-2 xl:gap-y-3 ">
         <p className="xl:text-mainWhite text-xs xl:text-xl font-bold">
           دسترسی آسان

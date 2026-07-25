@@ -12,6 +12,7 @@ import { FoodsProvider } from "./context/FoodsContext";
 import Tamrini from "./pages/Tamrini";
 import ContactUs from "./pages/ContactUs";
 import AboutUs from "./pages/AboutUs";
+import Franchise from "./pages/Franchise"
 import FoodPage from "./pages/FoodPage";
 import Search from "./pages/Search";
 
@@ -27,13 +28,13 @@ function App() {
 
             <Route path="/contact-us" element={<ContactUs />} />
             <Route path="/about-us" element={<AboutUs />} />
+            <Route path="/franchise" element={<Franchise />} />
 
             <Route path="/tamrini" element={<Tamrini />} />
           </Route>
           <Route element={<NoFooterLayout />}>
             <Route path="/cart" element={<Cart />} />
 
-            {/* <Route path="/favourate" element={<FavourateFoods />} /> */}
           </Route>
           <Route path="/menu/:category/:id" element={<FoodPage />} />
                     <Route path="/search" element={<Search />} />
